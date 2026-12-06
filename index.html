@@ -114,6 +114,25 @@
   .mini h4 a:hover { color: var(--accent2); }
   .mini p { margin: 6px 0 0; font-size: 0.78rem; color: var(--fg-muted); }
 
+  /* [wip] badge for projects without a link yet (data.js: status: "wip") */
+  .wip { font-family: var(--font-display); font-size: 0.66rem; font-weight: 400; color: var(--faint); margin-left: 6px; white-space: nowrap; vertical-align: 1px; }
+  .card .xref { font-family: var(--font-display); font-size: 0.72rem; margin-top: 10px; }
+  .card .xref a { color: var(--faint); }
+  .card .xref a:hover { color: var(--accent); }
+  .sub-label { font-family: var(--font-display); font-size: 0.74rem; color: var(--faint); margin: 28px 0 0; }
+  .sub-label + .more { margin-top: 12px; }
+
+  /* ls writeups/ */
+  .wlist { display: flex; flex-direction: column; gap: 18px; }
+  .wrow { display: grid; grid-template-columns: 150px 1fr; gap: 6px 24px; }
+  .wrow .when { font-family: var(--font-display); font-size: 0.74rem; color: var(--faint); padding-top: 3px; }
+  .wrow .what { min-width: 0; }
+  .wrow .t { font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; }
+  .wrow .t a { color: var(--fg); }
+  .wrow .t a:hover { color: var(--accent); }
+  .wrow p { margin: 4px 0 0; font-size: 0.88rem; color: var(--fg-muted); }
+  .wrow .tags { margin-top: 8px; }
+
   .skills { display: flex; flex-direction: column; gap: 12px; }
   .srow { display: grid; grid-template-columns: 150px 1fr; gap: 6px 20px; align-items: start; }
   .srow .k { font-family: var(--font-display); font-size: 0.76rem; color: var(--accent); padding-top: 4px; }
@@ -151,7 +170,7 @@
     html.js .reveal { transition: none; }
   }
 
-  @media (max-width: 680px) { .feat { grid-template-columns: 1fr; } .more { grid-template-columns: 1fr 1fr; } .job, .srow { grid-template-columns: 1fr; gap: 3px; } .job .when { padding-top: 0; } }
+  @media (max-width: 680px) { .feat { grid-template-columns: 1fr; } .more { grid-template-columns: 1fr 1fr; } .job, .srow, .wrow { grid-template-columns: 1fr; gap: 3px; } .job .when, .wrow .when { padding-top: 0; } }
   @media (max-width: 420px) { .more { grid-template-columns: 1fr; } }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap">
@@ -195,25 +214,23 @@
     </div>
   </section>
 
-  <section class="reveal">
+  <!-- Projects, hackathons and writeups are rendered from data.js -->
+  <section class="reveal" id="projects">
     <div class="label"><span class="p">$</span> ls projects/ <span class="c">--featured</span></div>
-    <div class="feat">
-      <div class="card"><h3><a href="https://github.com/varun935/Specter" target="_blank" rel="noopener">Specter ↗</a></h3><p class="desc">A Python command-and-control and post-exploitation framework for Linux, with a plugin architecture, TLS 1.3 comms, chunked file transfer, and multi-vector persistence.</p><div class="tags"><span>Python</span><span>sockets</span><span>TLS 1.3</span><span>Linux</span></div></div>
-      <div class="card"><h3><a href="https://github.com/varun935/HexWarden" target="_blank" rel="noopener">HexWarden ↗</a></h3><p class="desc">Firmware trust-verification for embedded devices (SIH 2026). I built the analysis engine — entropy + CFAR detection, YARA, gear-hash golden-diff, and forensics, scored across layers so no single signal decides.</p><div class="tags"><span>Python</span><span>Binwalk</span><span>YARA</span><span>Ghidra</span></div></div>
-      <div class="card"><h3>Sentrix AI</h3><p class="desc">An integrated health-monitoring ecosystem: a SenWear ESP32-S3 band (HR, SpO₂, sleep) and a SenBlock desk station (ECG, BP, air quality) feed a Raspberry Pi 5 hub that processes data to Firebase and a live vitals dashboard.</p><div class="tags"><span>ESP32-S3</span><span>Raspberry Pi</span><span>Firebase</span><span>IoT</span></div></div>
-      <div class="card"><h3>Sentinels</h3><p class="desc">A layered IoT security system on Raspberry Pi: an AI hub with OpenWRT + WireGuard for encrypted routing, a Suricata IDS node for real-time intrusion detection, plus biometric access and motion alerts.</p><div class="tags"><span>Raspberry Pi</span><span>OpenWRT</span><span>WireGuard</span><span>Suricata</span></div></div>
-    </div>
-    <div class="more">
-      <div class="mini"><h4><a href="https://github.com/varun935/StealthShell" target="_blank" rel="noopener">StealthShell ↗</a></h4><p>Stealthy reverse shell — obfuscation + UPX packing to evade AV, Python packaged to exe. (Educational.)</p></div>
-      <div class="mini"><h4><a href="https://github.com/varun935/WhisperNode" target="_blank" rel="noopener">WhisperNode ↗</a></h4><p>Offline LAN encrypted file-drop server — Flask + Fernet, unique download links, internet-independent.</p></div>
-      <div class="mini"><h4><a href="https://github.com/varun935/eBPF_monitor" target="_blank" rel="noopener">eBPF Syscall Monitor ↗</a></h4><p>Real-time Linux behavioral monitoring via kernel tracepoints and perf buffers. Python, eBPF (bcc), C.</p></div>
-      <div class="mini"><h4>Router Firmware RE</h4><p>Firmware extraction over UART/SPI on a TP-Link router, MIPS analysis in Ghidra.</p></div>
-      <div class="mini"><h4>Tenda AC5 CVE</h4><p>Reproducing a known CVE on the Tenda AC5 (AC1200) router — hands-on vulnerability research.</p></div>
-      <div class="mini"><h4>8-bit CPU</h4><p>A CPU built from raw 74xx logic ICs — to feel how a processor actually works.</p></div>
-      <div class="mini"><h4>TCP Chat Client (C)</h4><p>A TCP chat client in C to sharpen C and socket programming.</p></div>
-      <div class="mini"><h4>Reticulum Mesh Node</h4><p>Experimenting with provider-independent, FOSS mesh networking.</p></div>
-      <div class="mini"><h4>SSoC 4 — Contributor</h4><p>Social Summer of Code open-source contributions in Python and network security.</p></div>
-    </div>
+    <div class="feat" id="projFeatured"></div>
+    <div class="sub-label">ls projects/ --other</div>
+    <div class="more" id="projOther"></div>
+    <noscript><p class="about">Project list needs JavaScript — see <a href="https://github.com/varun935">github.com/varun935</a>.</p></noscript>
+  </section>
+
+  <section class="reveal" id="hackathons">
+    <div class="label"><span class="p">$</span> ls hackathons/</div>
+    <div class="xp" id="hackList"></div>
+  </section>
+
+  <section class="reveal" id="writeups">
+    <div class="label"><span class="p">$</span> ls writeups/</div>
+    <div class="wlist" id="writeList"></div>
   </section>
 
   <section class="reveal">
@@ -248,7 +265,50 @@
   </footer>
 </div>
 
+<script src="data.js"></script>
 <script>
+  /* Render projects / hackathons / writeups from window.PORTFOLIO (data.js). */
+  (function () {
+    var D = window.PORTFOLIO;
+    if (!D) return;
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    /* Title: linked with ↗ when there's a link, plain text otherwise; [wip] badge from status. */
+    function title(name, link, status) {
+      var t = link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(name) + ' ↗</a>' : esc(name);
+      if (status === "wip") t += '<span class="wip" title="work in progress">[wip]</span>';
+      return t;
+    }
+    function tags(list) {
+      if (!list || !list.length) return "";
+      return '<div class="tags">' + list.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>";
+    }
+    function fill(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
+
+    var projects = D.projects || [];
+    fill("projFeatured", projects.filter(function (p) { return p.featured; }).map(function (p) {
+      return '<div class="card"><h3>' + title(p.name, p.link, p.status) + '</h3><p class="desc">' + esc(p.desc) + "</p>" + tags(p.tags) +
+        (p.xref ? '<div class="xref"><a href="' + esc(p.xref.href) + '">' + esc(p.xref.text) + "</a></div>" : "") + "</div>";
+    }).join(""));
+    fill("projOther", projects.filter(function (p) { return !p.featured; }).map(function (p) {
+      return '<div class="mini"><h4>' + title(p.name, p.link, p.status) + "</h4><p>" + esc(p.desc) + "</p></div>";
+    }).join(""));
+
+    fill("hackList", (D.hackathons || []).map(function (h) {
+      var org = [h.team, h.track].filter(Boolean).map(esc).join(" · ");
+      return '<div class="job"><div class="when">' + esc(h.when) + '</div><div class="what"><div class="title">' + esc(h.event) +
+        '</div><div class="org">' + org + "</div><ul><li><strong>" + title(h.project, h.link) + "</strong> — " + esc(h.desc) + "</li></ul></div></div>";
+    }).join(""));
+
+    fill("writeList", (D.writeups || []).map(function (w) {
+      return '<div class="wrow"><div class="when">' + esc(w.date || "—") + '</div><div class="what"><div class="t">' + title(w.title, w.link) +
+        "</div><p>" + esc(w.summary) + "</p>" + tags(w.tags) + "</div></div>";
+    }).join(""));
+  })();
+
   (function () {
     var root = document.documentElement, btn = document.getElementById("themeBtn");
     try { var s = localStorage.getItem("theme"); if (s === "light" || s === "dark") root.setAttribute("data-theme", s); } catch (e) {}
