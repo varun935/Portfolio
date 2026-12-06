@@ -25,8 +25,9 @@ window.PORTFOLIO = {
       name: "ZTE F670L Firmware Teardown",
       featured: true,
       link: "https://github.com/varun935/Zte-f670l-firmware-teardown",
-      desc: "Rooted a ZTE ZXHN F670L GPON ONT (fiber router) and extracted the full firmware.",
-      tags: ["GPON ONT", "root", "firmware extraction"]
+      desc: "Rooted an ISP-supplied ZTE ZXHN F670L GPON ONT: UART console, full 256 MB SPI-NAND dump through an unprotected U-Boot, then root via the factory-mode path. Reversing httpd, cspd and libhardcode.so in Ghidra showed its security rests on static firmware secrets — a label-derived config key, a hardcoded factory credential, and fleet-wide root hash and TLS keys.",
+      tags: ["UART", "U-Boot", "ARM", "Ghidra", "JFFS2"],
+      xref: { text: "→ read the writeup", href: "#writeups" }
     },
     {
       name: "eBPF Syscall Monitor",
@@ -49,6 +50,15 @@ window.PORTFOLIO = {
       desc: "Firmware trust-verification for embedded devices. I built the analysis engine — entropy + CFAR detection, YARA, gear-hash golden-diff, and forensics, scored across layers so no single signal decides.",
       tags: ["Python", "Binwalk", "YARA", "Ghidra"],
       xref: { text: "→ SIH 2026", href: "#hackathons" }
+    },
+    {
+      name: "PkgSentinel",
+      featured: true,
+      status: "wip",
+      // TODO: add repo link, then drop status: "wip"
+      desc: "Supply-chain malware scanner that detects malicious npm and PyPI packages. Built at BIOS V2 with Team Harmonica, where I was the technical lead on the backend.",
+      tags: ["Python", "npm", "PyPI", "supply-chain"],
+      xref: { text: "→ BIOS V2", href: "#hackathons" }
     },
 
     /* ---------- other ---------- */
@@ -98,12 +108,13 @@ window.PORTFOLIO = {
 
   hackathons: [
     {
-      event: "Smart India Hackathon 2026",
-      when: "2026", // TODO: exact month(s)
-      team: "Team HexWarden",
-      project: "HexWarden",
-      desc: "Firmware trust-verification system for embedded devices that detects firmware tampering and implants. I built the analysis engine.",
-      link: "https://github.com/varun935/HexWarden"
+      event: "SatHack",
+      when: "Nov 2026",
+      team: "Team Tha",
+      track: "AI & Cybersecurity track",
+      project: "Exorcist",
+      desc: "Router and CCTV botnet detection. I built the detection engine."
+      // TODO: link: "<Exorcist repo URL>"
     },
     {
       event: "BIOS V2 — Thapar (CSED × IEEE)",
@@ -115,13 +126,12 @@ window.PORTFOLIO = {
       // TODO: link: "<PkgSentinel repo URL>"
     },
     {
-      event: "SatHack",
-      when: "Nov 2026",
-      team: "Team Tha",
-      track: "AI & Cybersecurity track",
-      project: "Exorcist",
-      desc: "Router and CCTV botnet detection. I built the detection engine."
-      // TODO: link: "<Exorcist repo URL>"
+      event: "Smart India Hackathon 2026",
+      when: "2026", // TODO: exact month(s)
+      team: "Team HexWarden",
+      project: "HexWarden",
+      desc: "Firmware trust-verification system for embedded devices that detects firmware tampering and implants. I built the analysis engine.",
+      link: "https://github.com/varun935/HexWarden"
     }
   ],
 
